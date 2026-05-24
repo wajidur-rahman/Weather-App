@@ -1,0 +1,164 @@
+/* ১. জেনারেল রিসেট ও ফন্ট */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* ২. ব্যাকগ্রাউন্ড ইমেজের ডিজাইন */
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* আপনার ইমেজের নাম এখানে দিন */
+    background: url('bg-image.png') no-repeat center center/cover;
+    
+    /* জুম ও ব্লার পুরোপুরি বাদ দেওয়া হলো যাতে ইমেজটি একদম ক্লিয়ার দেখায় */
+    filter: none;
+    transform: none;
+    
+    z-index: -1; /* কার্ডের পেছনে থাকার জন্য */
+}
+
+/* ৩. স্বচ্ছ 'Glassmorphism' কার্ডের ডিজাইন */
+.card {
+    width: 90%;
+    max-width: 380px;
+    
+    /* ব্যাকগ্রাউন্ডের কালো ভাব (0.25 থেকে বাড়িয়ে 0.4 করা হলো) যেন লেখা ভেসে ওঠে */
+    background: rgba(10, 25, 47, 0.4); 
+    
+    padding: 30px 25px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+/* ৪. সার্চ বক্সের ডিজাইন */
+.search {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+    height: 45px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.08); /* ইনপুট বক্সও স্বচ্ছ */
+    color: #fff;
+    padding: 0 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.search input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.search button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ৫. ওয়েদার সেকশনের ডিজাইন */
+.city {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.temp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.weather-icon-inline {
+    width: 35px;
+    height: 35px;
+    opacity: 0.8;
+}
+
+.temp {
+    font-size: 70px;
+    font-weight: 600;
+    margin-top: -5px;
+}
+
+.description {
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+/* ৬. নিচের ডিটেইলস সেকশনের ডিজাইন */
+.details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.col {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05); /* ছোট কলামগুলোও হালকা স্বচ্ছ */
+    padding: 12px 15px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.details svg {
+    opacity: 0.6;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+.value {
+    font-size: 18px;
+    font-weight: 600;
+}
